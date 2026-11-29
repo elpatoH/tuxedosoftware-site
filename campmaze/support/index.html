@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camp Maze Support</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, plain, helpful
+   IDEA: a printed help card
+   PICTURE: the contact block, large, up top
+   COLOUR and TYPE: black on white, Inter
+   LAYOUT: single 720px column, FAQ as details */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#161616,#ececec);--mute:light-dark(#5b5b5b,#a8a8a8);--rule:light-dark(#e3e3e3,#2c2c2c);--panel:light-dark(#f4f4f4,#1d1d1d);--link:light-dark(#0b57d0,#8ab4f8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 64px}
+h1{font-size:clamp(32px,5vw,44px);line-height:1.05;margin:0 0 8px}
+h2{font-size:21px;margin:40px 0 8px}
+.meta{color:var(--mute);margin:0 0 24px}
+a{color:var(--link)}
+.contact{background:var(--panel);border-radius:12px;padding:24px;margin:24px 0}
+.contact p{margin:4px 0}
+.email{font-size:clamp(17px,3vw,21px);font-weight:600;overflow-wrap:anywhere}
+details{border-bottom:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+summary:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+details p,details ol{margin:10px 0 0;max-width:68ch}
+footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Camp Maze Support</h1>
+<p class="meta">Help for the Camp Maze game for iPhone, by Tuxedo Software LLC</p>
+
+<div class="contact">
+<p>Questions, bugs or purchase problems? Email us:</p>
+<p class="email"><a href="mailto:daniel.gil@tuxedosoftware.com">daniel.gil@tuxedosoftware.com</a></p>
+<p>We usually reply within 2 business days. Please include your iPhone model and iOS version.</p>
+</div>
+
+<h2>Common questions</h2>
+
+<details>
+<summary>How do I remove ads?</summary>
+<p>Open the game's settings and tap "Remove ads". It's a one-time purchase through the App Store, and ads stay off for good on your Apple Account.</p>
+</details>
+
+<details>
+<summary>I bought "Remove ads" but I still see ads</summary>
+<ol>
+<li>Make sure you're signed in to the same Apple Account you used to buy it.</li>
+<li>Open the game's settings and tap "Restore purchases".</li>
+<li>Close the game fully and reopen it.</li>
+</ol>
+<p>Still seeing ads? Email us with the date of purchase. We never see your payment details. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
+</details>
+
+<details>
+<summary>I got a new iPhone. How do I get my purchase back?</summary>
+<p>Install Camp Maze, sign in with the same Apple Account, and tap "Restore purchases" in the game's settings.</p>
+</details>
+
+<details>
+<summary>How do I change my privacy or ad choices?</summary>
+<p>To change whether Camp Maze can track you, go to iOS Settings → Privacy &amp; Security → Tracking. If you're in the EEA, UK or Switzerland, you can also change your ad consent from the privacy settings option in the game's settings menu. Details are in our <a href="/campmaze/privacy/">Privacy Policy</a>.</p>
+</details>
+
+<details>
+<summary>The game crashes or freezes</summary>
+<p>Update to the latest version of Camp Maze and iOS, then restart your iPhone. If it keeps happening, email us what you were doing when it happened, plus your iPhone model and iOS version.</p>
+</details>
+
+<h2>Privacy</h2>
+<p>Read how Camp Maze handles your data in our <a href="/campmaze/privacy/">Privacy Policy</a>.</p>
+
+<footer>© 2026 <a href="/">Tuxedo Software LLC</a> · <a href="/campmaze/">Camp Maze</a></footer>
+</main>
+</body>
+</html>
