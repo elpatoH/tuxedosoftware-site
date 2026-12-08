@@ -466,8 +466,9 @@ a {
 	text-align: center;
 }
 
-/* The home headline: four lines on a phone ("Small, / well-made / games for / iPhone.", 56 px at 360),
-   three from about 690 px, two from about 730 px, 112 px from 1280 px. 9em keeps it to two lines when wide. */
+/* The home headline: four lines on a phone ("Games / worth / dressing / up for.", 56 px at 360), three on the
+   larger iPhones from about 400 px ("Games worth / dressing / up for."), two from about 500 px, 112 px from
+   1280 px; "up for." never breaks, so "for." is never left alone. 9em keeps it to two lines when wide. */
 .hero h1 {
 	max-width: 9em;
 	margin-inline: auto;
