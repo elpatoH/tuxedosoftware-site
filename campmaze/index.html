@@ -2,40 +2,101 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Camp Maze</title>
-<meta name="description" content="Camp Maze, a game for iPhone by Tuxedo Software.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101010);--ink:light-dark(#141414,#efefef);--mute:light-dark(#5b5b5b,#a8a8a8);--rule:light-dark(#e3e3e3,#2a2a2a);--link:light-dark(#0b57d0,#8ab4f8)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif}
-.hero{background:linear-gradient(160deg,#2f7d4a,#1d4f2f);color:#fff;padding:clamp(48px,9vw,110px) max(5vw,16px)}
-.hero div{max-width:880px;margin:0 auto}
-.hero svg{width:88px;height:88px}
-h1{font-size:clamp(40px,7vw,60px);line-height:1.05;margin:16px 0 8px}
-.hero p{font-size:18px;opacity:.9;margin:0}
-main{max-width:880px;margin:0 auto;padding:40px max(5vw,16px) 64px}
-nav{display:flex;flex-wrap:wrap;gap:12px}
-nav a{display:inline-block;padding:12px 18px;border:1px solid var(--rule);border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600}
-nav a:hover{border-color:var(--ink)}
-a{color:var(--link)}
-footer{margin-top:56px;padding-top:16px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Camp Maze, a game for iPhone</title>
+<meta name="description" content="Camp Maze, a game for iPhone by Tuxedo Software. Run the night maze. Bring everyone home. Coming soon to the App Store.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4efe5" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://tuxedosoftware.com/campmaze/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tuxedo Software">
+<meta property="og:title" content="Camp Maze">
+<meta property="og:description" content="Run the night maze. Bring everyone home. A game for iPhone, coming soon to the App Store.">
+<meta property="og:url" content="https://tuxedosoftware.com/campmaze/">
+<meta property="og:image" content="https://tuxedosoftware.com/campmaze/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
-<body>
-<section class="hero"><div>
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 32 20 8l16 24z" fill="#f3e6c4"/><path d="M16 32l4-8 4 8z" fill="#1d4f2f"/></svg>
-<h1>Camp Maze</h1>
-<p>A game for iPhone. Coming soon to the App Store.</p>
-</div></section>
-<main>
-<nav>
-<a href="/campmaze/support/">Support</a>
-<a href="/campmaze/privacy/">Privacy Policy</a>
+<body class="app" style="--accent:#f2a641;--accent-ink:#1b1530;--night:#1c1730">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head wrap">
+<a class="brand" href="../"><svg class="mark" viewBox="0 0 48 28" aria-hidden="true" focusable="false"><path d="M18.5 10.4C14 7.2 8.6 3 4.2 2.5C2.4 2.3 1.5 3.4 1.8 5.2C3.7 10.5 3.7 17.5 1.8 22.8C1.5 24.6 2.4 25.7 4.2 25.5C8.6 25 14 20.8 18.5 17.6ZM29.5 10.4C34 7.2 39.4 3 43.8 2.5C45.6 2.3 46.5 3.4 46.2 5.2C44.3 10.5 44.3 17.5 46.2 22.8C46.5 24.6 45.6 25.7 43.8 25.5C39.4 25 34 20.8 29.5 17.6ZM22.7 8.4h2.6a2.2 2.2 0 0 1 2.2 2.2v6.8a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-6.8a2.2 2.2 0 0 1 2.2 -2.2Z"/></svg><span class="wordmark"><span>Tuxedo</span> <span>Software</span></span></a>
+<nav class="app-nav" aria-label="Camp Maze">
+<a href="./" aria-current="page">Camp Maze</a>
+<a href="support/">Support</a>
+<a href="privacy/">Privacy</a>
 </nav>
-<footer>© 2026 <a href="/">Tuxedo Software LLC</a></footer>
+</header>
+
+<main id="main">
+<section class="hero hero--app wrap">
+<img class="app-icon" src="images/icon-512.jpg" width="512" height="512" alt="Camp Maze's icon: a wooden gate hung with lanterns on a rainy night.">
+<p class="kicker"><span class="num">01</span> <span>A game for iPhone</span></p>
+<h1>Camp Maze</h1>
+<p class="pitch">Run the night maze. Bring everyone home.</p>
+<!-- App Store badge spot: when the game is live, replace this <p> with Apple's official "Download on the App Store"
+     badge, linked to the game's App Store page (README.md, "When a game launches"). -->
+<p class="store-spot">Coming soon to the App Store</p>
+<p class="hero-meta">iPhone · Free · Ages 13+</p>
+</section>
+
+<section class="section wrap" aria-labelledby="pictures-title">
+<h2 class="label" id="pictures-title">Pictures</h2>
+<div class="strip" role="region" aria-label="Pictures from Camp Maze. Scroll sideways for more." tabindex="0">
+<ul role="list">
+<li><figure><img src="images/run-way-home.jpg" width="540" height="960" alt="The boxer runs down a dark maze path along a trail of glowing footprints."><figcaption>Run the night maze</figcaption></figure></li>
+<li><figure><img src="images/fight-boxer-wolf.jpg" width="540" height="960" alt="The boxer squares up to a wolf in a maze corridor, with fight cards below." loading="lazy"><figcaption>Fight what waits in the dark</figcaption></figure></li>
+<li><figure><img src="images/meet-a-friend.jpg" width="540" height="960" alt="Meeting Bobble, a two-headed bunny with one head always asleep. A button below says Come along!" loading="lazy"><figcaption>Rescue odd little animals</figcaption></figure></li>
+<li><figure><img src="images/fight-mage-spells.jpg" width="540" height="960" alt="Standing in a glowing circle, the mage casts a spell at a wolf." loading="lazy"><figcaption>Cast spells as the mage</figcaption></figure></li>
+<li><figure><img src="images/camp-level-up.jpg" width="540" height="960" alt="The boxer is back inside the camp gate, among a cart and the camp's people, as the camp reaches level 2." loading="lazy"><figcaption>Every return builds the camp</figcaption></figure></li>
+</ul>
+</div>
+</section>
+
+<section class="section wrap" aria-labelledby="game-title">
+<h2 class="label" id="game-title">The game</h2>
+<div class="about">
+<div class="story">
+<p class="statement">The world ended, but the camp is still standing.</p>
+<p>A boxer and a mage run non-stop through a night maze outside its walls, catching lost wisps and coins, rescuing lost people and odd little animals, and fighting the monsters in the dark. Make it home and the camp grows: every return builds something new.</p>
+<p class="signoff">Drawn by hand in ink, spooky and hopeful.</p>
+</div>
+<dl class="facts">
+<div><dt>Device</dt><dd>iPhone</dd></div>
+<div><dt>Price</dt><dd>Free, with a one-time purchase to remove ads</dd></div>
+<div><dt>Accounts</dt><dd>None</dd></div>
+<div><dt>Age</dt><dd>13 and up</dd></div>
+<div><dt>Art</dt><dd>Hand-drawn in ink</dd></div>
+<div><dt>Play</dt><dd>Short runs of a few minutes</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="section wrap" aria-labelledby="help-title">
+<h2 class="label" id="help-title">Help</h2>
+<ul class="cards" role="list">
+<li><a class="card" href="support/"><strong>Support</strong>Questions, bugs, purchases, and reporting an ad.</a></li>
+<li><a class="card" href="privacy/"><strong>Privacy Policy</strong>What the game collects, and the choices you have.</a></li>
+</ul>
+</section>
 </main>
+
+<footer class="site-foot">
+<div class="wrap">
+<svg class="mark" viewBox="0 0 48 28" aria-hidden="true" focusable="false"><path d="M18.5 10.4C14 7.2 8.6 3 4.2 2.5C2.4 2.3 1.5 3.4 1.8 5.2C3.7 10.5 3.7 17.5 1.8 22.8C1.5 24.6 2.4 25.7 4.2 25.5C8.6 25 14 20.8 18.5 17.6ZM29.5 10.4C34 7.2 39.4 3 43.8 2.5C45.6 2.3 46.5 3.4 46.2 5.2C44.3 10.5 44.3 17.5 46.2 22.8C46.5 24.6 45.6 25.7 43.8 25.5C39.4 25 34 20.8 29.5 17.6ZM22.7 8.4h2.6a2.2 2.2 0 0 1 2.2 2.2v6.8a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-6.8a2.2 2.2 0 0 1 2.2 -2.2Z"/></svg>
+<nav class="foot-nav" aria-label="Camp Maze, footer">
+<a href="./">Camp Maze</a>
+<a href="support/">Support</a>
+<a href="privacy/">Privacy Policy</a>
+</nav>
+<p>© 2026 <a href="../">Tuxedo Software LLC</a></p>
+<p><a href="mailto:support@tuxedosoftware.com">support@tuxedosoftware.com</a></p>
+</div>
+</footer>
 </body>
 </html>
