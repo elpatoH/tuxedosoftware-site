@@ -5,7 +5,7 @@ The website of Tuxedo Software LLC, served by GitHub Pages from this folder. Pla
 ## What is where
 
 ```
-index.html               home: the studio's line, one poster per game, contact
+index.html               home: the studio's line, one poster per game, the house rule, contact
 404.html                 shown for any unknown address; its paths start with / because it is served from any path
 assets/site.css          the whole look (colours, type, layout); pages hold no styles of their own
 assets/bowtie.svg        the mark; favicon.svg and apple-touch-icon.png are the browser icons
