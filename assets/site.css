@@ -1,0 +1,1421 @@
+/* Tuxedo Software: "Evening Show in Black Tie".
+   The whole look of the site lives in this one file.
+   A night stage under a soft spotlight, with the type of a dinner invitation set at poster size:
+   Baskerville Bold for names and headlines, the system sans for reading, small spaced capitals for labels,
+   Baskerville Italic for small asides. Every app glows in its own colour and signs its posters with it.
+   Phones set to light get the same programme printed on warm paper; the posters stay night scenes.
+
+   An app brings its colours on its home-page poster and on the <body> of its pages:
+     --accent      the app's colour: its number plate, its status band and plate, its current tab, its glow
+     --accent-ink  text drawn on the accent; it must reach 4.5:1 on the accent
+     --night       the ground of its poster: a deep night leaning toward the accent
+   Glows are mixed from the accent with color-mix(); a browser without it shows the same page, unlit.
+
+   Contents: 1 tokens  2 base  3 layout and labels  4 header  5 heroes  6 posters  7 app page
+             8 documents  9 buttons and footer  10 hover and motion  11 print */
+
+/* 1. Tokens -------------------------------------------------------------------------------- */
+
+:root {
+	color-scheme: dark light;
+
+	/* The night stage. */
+	--ground: #0b0c16;
+	--surface: #141626;
+	--surface-glass: rgb(20 22 38 / 0.72);
+	--ink: #f3eee2;
+	--ink-strong: #fffcf4;
+	--mute: #b6b2c4;
+	--rule: rgb(243 238 226 / 0.13);
+	--rule-strong: rgb(243 238 226 / 0.28);
+	--spot: rgb(255 236 204 / 0.13);
+	--spot-far: rgb(140 150 255 / 0.05);
+	--focus: #fffcf4;
+	--shadow: 0 1.5rem 3.5rem -1.75rem rgb(0 0 0 / 0.85);
+	--icon-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 1rem 2.5rem -0.75rem rgb(0 0 0 / 0.8);
+
+	/* The studio's own colour, ivory-gold; an app's pages and posters set their own. */
+	--accent: #e9dcbd;
+	--accent-ink: #15131d;
+	--accent-mix: var(--accent);
+
+	/* Posters are night scenes in both themes. */
+	--poster-base: #11121e;
+	--poster-ink: #f6f1e5;
+	--poster-mute: rgb(246 241 229 / 0.78);
+	--poster-rule: rgb(246 241 229 / 0.32);
+	--poster-icon: 0 0 0 1px rgb(255 255 255 / 0.12), 0 0.75rem 1.75rem -0.5rem rgb(0 0 0 / 0.8);
+
+	/* Type: fonts already on every iPhone and Mac, then each system's own. Nothing is downloaded. */
+	--serif: Baskerville, "Iowan Old Style", Georgia, "Times New Roman", serif;
+	--sans: -apple-system, system-ui, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+
+	/* Type scale, phone (360 px) to computer (1280 px). Reading sizes are fixed; display sizes are fluid.
+	   label 13, small 15, body 17, lead 19→22, h3 22→30, h2 26→36, statement 30→48,
+	   title 36→72 (privacy, support), name 48→112 (an app's own page), display 52→112 (home). */
+	--t-label: 0.8125rem;
+	--t-small: 0.9375rem;
+	--t-body: 1.0625rem;
+	--t-lead: clamp(1.1875rem, 1.1rem + 0.45vw, 1.375rem);
+	--t-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+	--t-h2: clamp(1.625rem, 1.35rem + 1.2vw, 2.25rem);
+	--t-statement: clamp(1.875rem, 1.3rem + 2.6vw, 3rem);
+	--t-title: clamp(2.25rem, 0.25rem + 10vw, 4.5rem);
+	--t-name: clamp(3rem, 0.75rem + 11.5vw, 7rem);
+	--t-display: clamp(3.25rem, 2.125rem + 6.1vw, 7rem);
+	--track: 0.16em;
+	--track-nav: 0.12em;
+
+	/* Spacing: 4, 8, 12, 16, 24, 32, 48, 64, 96 px, and the gap between sections (64 → 120). */
+	--s1: 0.25rem;
+	--s2: 0.5rem;
+	--s3: 0.75rem;
+	--s4: 1rem;
+	--s5: 1.5rem;
+	--s6: 2rem;
+	--s7: 3rem;
+	--s8: 4rem;
+	--s9: 6rem;
+	--section: clamp(4rem, 2.75rem + 5vw, 7.5rem);
+
+	/* Grid: one centred column, 1152 px of content at most, gutters 20 → 40 px. The reading column is
+	   576 px: about 74 characters of 17 px text a line (640 px gave 82, past the comfortable 75). */
+	--gutter: clamp(1.25rem, 4vw, 2.5rem);
+	--pad-left: max(var(--gutter), env(safe-area-inset-left));
+	--pad-right: max(var(--gutter), env(safe-area-inset-right));
+	--wide: 72rem;
+	--narrow: 36rem;
+	--grid-gap: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+	--tap: 2.75rem;
+	--rule-w: 2px;
+	--radius: 1.5rem;
+	--radius-small: 1rem;
+	--radius-plate: 0.75rem;
+	--pill: 999px;
+	--spot-size: 34rem 26rem;
+	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-color-scheme: light) {
+	:root {
+		--ground: #f4efe5;
+		--surface: #fdfaf3;
+		--surface-glass: rgb(253 250 243 / 0.72);
+		--ink: #1d1b28;
+		--ink-strong: #100f19;
+		--mute: #5a5668;
+		--rule: rgb(29 27 40 / 0.13);
+		--rule-strong: rgb(29 27 40 / 0.3);
+		--spot: rgb(255 255 255 / 0.95);
+		--spot-far: rgb(255 226 180 / 0.22);
+		--focus: #1d1b28;
+		--shadow: 0 1.5rem 3rem -1.75rem rgb(45 32 20 / 0.5);
+		--icon-shadow: 0 0 0 1px rgb(29 27 40 / 0.08), 0 1rem 2.25rem -0.875rem rgb(45 32 20 / 0.55);
+		--accent: #2b2738;
+		--accent-ink: #f4efe5;
+		--accent-mix: var(--ink);
+	}
+}
+
+/* Colours worked out from an app's accent, declared where the accent is set so each app gets its own. */
+:root,
+.app,
+.poster {
+	--glow: color-mix(in oklab, var(--accent) 55%, transparent);
+	--line: color-mix(in oklab, var(--accent) 72%, var(--accent-mix));
+}
+
+/* On paper the accent is taken half-way to the ink, so bars, underlines and bullets stay clear
+   (amber becomes a bronze at 5.2:1). Text itself is drawn in an accent only on the accent's own plates. */
+@media (prefers-color-scheme: light) {
+	:root,
+	.app,
+	.poster {
+		--line: color-mix(in oklab, var(--accent) 50%, var(--accent-mix));
+	}
+}
+
+/* An app's pages: the spotlight takes the app's colour, strongly, and reaches down over its hero. */
+.app {
+	--spot: color-mix(in oklab, var(--accent) 26%, transparent);
+	--spot-far: color-mix(in oklab, var(--accent) 9%, transparent);
+	--spot-size: 44rem 38rem;
+	--accent-mix: var(--ink);
+}
+
+@media (prefers-color-scheme: light) {
+	.app {
+		--spot: color-mix(in oklab, var(--accent) 36%, transparent);
+		--spot-far: color-mix(in oklab, var(--accent) 14%, transparent);
+	}
+}
+
+/* 2. Base ---------------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	scroll-padding-top: var(--s5);
+}
+
+body {
+	margin: 0;
+	overflow-x: clip;
+	background-color: var(--ground);
+	background-image:
+		radial-gradient(var(--spot-size) at 50% -6rem, var(--spot), transparent 72%),
+		radial-gradient(80rem 44rem at 50% -10rem, var(--spot-far), transparent 70%);
+	background-repeat: no-repeat;
+	color: var(--ink);
+	font: 400 var(--t-body) / 1.6 var(--sans);
+	font-synthesis: none;
+	/* A long address or URL in a future policy breaks rather than pushing the page sideways. */
+	overflow-wrap: break-word;
+}
+
+img,
+svg {
+	display: block;
+	max-width: 100%;
+}
+
+img {
+	height: auto;
+}
+
+/* Baskerville's ascenders reach 0.67 em and its descenders 0.25 em, so a leading of 1 still keeps
+   two lines of a big headline apart; the headings below set their own size and leading. */
+h1,
+h2,
+h3 {
+	margin: 0;
+	color: var(--ink-strong);
+	font-family: var(--serif);
+	font-weight: 700;
+	line-height: 1.15;
+	text-wrap: balance;
+}
+
+p {
+	margin: 0;
+}
+
+p,
+li,
+dd {
+	text-wrap: pretty;
+}
+
+a {
+	color: inherit;
+}
+
+:focus-visible {
+	outline: 2px solid var(--focus);
+	outline-offset: 3px;
+}
+
+/* 44 px tall like every other target (12 px padding alone made it 42). */
+.skip {
+	position: absolute;
+	top: calc(var(--s3) + env(safe-area-inset-top));
+	left: max(var(--s3), env(safe-area-inset-left));
+	z-index: 10;
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--tap);
+	padding: var(--s2) var(--s4);
+	border-radius: var(--pill);
+	background: var(--ink-strong);
+	color: var(--ground);
+	font: 700 var(--t-small) / 1.2 var(--sans);
+	transform: translateY(-300%);
+}
+
+.skip:focus {
+	transform: none;
+}
+
+.nowrap {
+	white-space: nowrap;
+}
+
+/* Links in running text: ink-coloured words, underlined in the app's own colour. */
+.doc a,
+.email a {
+	color: var(--ink-strong);
+	text-decoration-line: underline;
+	text-decoration-color: var(--line);
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 0.22em;
+}
+
+/* The short bar under every page title: the invitation's rule, drawn firmly in the app's colour. */
+.hero h1::after,
+.doc h1::after {
+	content: "";
+	display: block;
+	width: 3rem;
+	height: 3px;
+	margin: var(--s5) auto 0;
+	background: var(--line);
+}
+
+/* "01 | A game for iPhone": a number plate in the app's colour, then an italic aside.
+   The aside is not set in capitals, so Apple's names keep their own spelling (iPhone, not IPHONE). */
+.kicker {
+	display: flex;
+	align-items: center;
+	gap: var(--s3);
+	color: var(--mute);
+	font: italic 400 var(--t-body) / 1.3 var(--serif);
+}
+
+.num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.25rem;
+	height: 1.625rem;
+	/* The right padding gives back the tracking after the last figure. */
+	padding: 0 calc(var(--s2) - 0.08em) 0 var(--s2);
+	border-radius: 0.375rem;
+	background: var(--accent);
+	color: var(--accent-ink);
+	font: normal 700 var(--t-label) / 1 var(--sans);
+	letter-spacing: 0.08em;
+	font-variant-numeric: tabular-nums;
+}
+
+/* 3. Layout and labels -------------------------------------------------------------------- */
+
+.wrap {
+	width: 100%;
+	max-width: calc(var(--wide) + var(--gutter) * 2);
+	margin-inline: auto;
+	padding-left: var(--pad-left);
+	padding-right: var(--pad-right);
+}
+
+.wrap--narrow {
+	max-width: calc(var(--narrow) + var(--gutter) * 2);
+}
+
+.section {
+	padding-bottom: var(--section);
+}
+
+/* A section's name in spaced capitals between two firm rules that fade out toward the margins,
+   like a heading in a theatre programme. */
+.label {
+	display: flex;
+	align-items: center;
+	gap: var(--s4);
+	margin: 0 0 var(--s6);
+	color: var(--ink);
+	font: 700 var(--t-label) / 1.2 var(--sans);
+	letter-spacing: var(--track);
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.label::before,
+.label::after {
+	content: "";
+	flex: 1;
+	height: var(--rule-w);
+	background: linear-gradient(90deg, transparent, var(--rule-strong));
+}
+
+/* The tracking after the last letter is taken back, so the word sits optically centred. */
+.label::after {
+	margin-left: calc(var(--track) * -1);
+	background: linear-gradient(270deg, transparent, var(--rule-strong));
+}
+
+/* 4. Header -------------------------------------------------------------------------------- */
+
+/* Brand on the left, links or an app's tabs on the right, over a firm rule kept within the margins.
+   At 360 px the brand (144 px) and the two links (155 px) fit one row with 9 px to spare;
+   on a smaller phone, or in a wider fallback font, the links drop to a second row, still on the right. */
+.site-head {
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--s2) var(--s3);
+	padding-top: max(var(--s3), env(safe-area-inset-top));
+	padding-bottom: var(--s3);
+}
+
+.site-head::after {
+	content: "";
+	position: absolute;
+	right: var(--pad-right);
+	bottom: 0;
+	left: var(--pad-left);
+	height: var(--rule-w);
+	background: var(--rule-strong);
+}
+
+.brand {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--s2);
+	min-height: var(--tap);
+	color: var(--ink-strong);
+	text-decoration: none;
+}
+
+.mark {
+	width: 2rem;
+	height: auto;
+	flex: none;
+	fill: currentColor;
+}
+
+/* The wordmark: Baskerville Bold in spaced capitals, stacked like an engraved name plate. */
+.wordmark {
+	font: 700 var(--t-small) / 1.05 var(--serif);
+	letter-spacing: var(--track);
+	text-transform: uppercase;
+}
+
+.wordmark span {
+	display: block;
+}
+
+/* margin-left: auto keeps the links on the right even when they wrap to a second row. */
+.site-nav {
+	display: flex;
+	margin-right: calc(var(--s2) * -1);
+	margin-left: auto;
+}
+
+.site-nav a {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--tap);
+	padding-inline: var(--s2);
+	color: var(--ink);
+	font: 700 var(--t-label) / 1 var(--sans);
+	letter-spacing: var(--track-nav);
+	text-transform: uppercase;
+	text-decoration: none;
+}
+
+/* An app's three pages, as one row of tabs; the current one is a solid plate in the app's colour.
+   The three tabs need 311 px (275 px at 360 px and below, where they tighten), so "Camp Maze" is whole
+   from 320 px; a longer app name is cut short with an ellipsis. */
+.app-nav {
+	display: flex;
+	flex: 1 1 100%;
+	gap: var(--s1);
+	padding: var(--s1);
+	border: 1px solid var(--rule);
+	border-radius: var(--pill);
+	background: var(--surface-glass);
+}
+
+.app-nav a {
+	flex: 1 1 auto;
+	min-width: 0;
+	overflow: hidden;
+	padding-inline: 0.625rem;
+	border-radius: var(--pill);
+	color: var(--mute);
+	font: 700 var(--t-label) / var(--tap) var(--sans);
+	letter-spacing: 0.1em;
+	text-align: center;
+	text-decoration: none;
+	text-overflow: ellipsis;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.app-nav a[aria-current="page"] {
+	background: var(--accent);
+	color: var(--accent-ink);
+}
+
+/* Phones of 360 px and less: tighter tabs. */
+@media (max-width: 22.5rem) {
+	.app-nav a {
+		padding-inline: 0.375rem;
+		letter-spacing: 0.06em;
+	}
+}
+
+@media (min-width: 48rem) {
+	.app-nav {
+		flex: 0 1 26rem;
+	}
+}
+
+/* 5. Heroes -------------------------------------------------------------------------------- */
+
+.hero {
+	padding-block: clamp(2.5rem, 1.5rem + 5vw, 6rem) var(--section);
+	text-align: center;
+}
+
+/* The home headline: four lines on a phone ("Small, / well-made / games for / iPhone.", 56 px at 360),
+   three from about 690 px, two from about 730 px, 112 px from 1280 px. 9em keeps it to two lines when wide. */
+.hero h1 {
+	max-width: 9em;
+	margin-inline: auto;
+	font-size: var(--t-display);
+	line-height: 1;
+	letter-spacing: -0.015em;
+}
+
+.lead {
+	max-width: 30ch;
+	margin: var(--s5) auto 0;
+	color: var(--mute);
+	font-size: var(--t-lead);
+	line-height: 1.5;
+	text-wrap: balance;
+}
+
+.app-icon {
+	aspect-ratio: 1;
+	border-radius: 22.5%;
+}
+
+/* An app's own hero: icon, number plate, its name as large as the screen allows on one line
+   ("Camp Maze" is 5.7 em wide: 303 of 320 px at 360, 112 px type from 870 px), the pitch in italic. */
+.hero--app .app-icon {
+	width: clamp(7.5rem, 6rem + 6vw, 10rem);
+	margin: 0 auto var(--s6);
+	box-shadow: var(--icon-shadow), 0 0 7rem 0.5rem var(--glow);
+}
+
+.hero .kicker {
+	justify-content: center;
+	margin-bottom: var(--s4);
+}
+
+.hero--app h1 {
+	max-width: none;
+	font-size: var(--t-name);
+}
+
+/* A couplet at every width: 13em holds "Run the night maze. / Bring everyone home." to two lines. */
+.pitch {
+	max-width: 13em;
+	margin: var(--s5) auto 0;
+	color: var(--ink-strong);
+	font: italic 400 var(--t-h3) / 1.35 var(--serif);
+	text-wrap: balance;
+}
+
+/* Where Apple's official App Store badge goes once the game is live: for now a solid plate in the
+   app's colour. It is a status, not a link, so it is shaped as a plate, not as a round button. */
+.store-spot {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 3.25rem;
+	margin-top: var(--s6);
+	padding: var(--s2) var(--s5);
+	border-radius: var(--radius-plate);
+	background: var(--accent);
+	color: var(--accent-ink);
+	font: 700 var(--t-small) / 1.25 var(--sans);
+	box-shadow: 0 1.25rem 3rem -1.25rem var(--glow);
+}
+
+/* After launch: Apple's official badge, linked, takes the plate's place (README.md). 3rem tall;
+   Apple asks for at least 40 px on screen. */
+.store-badge {
+	margin-top: var(--s6);
+}
+
+.store-badge a {
+	display: inline-block;
+}
+
+.store-badge img {
+	width: auto;
+	height: 3rem;
+}
+
+.hero-meta {
+	margin-top: var(--s4);
+	color: var(--mute);
+	font: 500 var(--t-small) / 1.4 var(--sans);
+}
+
+/* The 404 page: a smaller headline that says what happened. */
+.hero--lost h1 {
+	max-width: 11em;
+	font-size: var(--t-title);
+	line-height: 1.05;
+}
+
+/* 6. Posters: one per app on the home page --------------------------------------------------- */
+
+/* How the list holds any number of apps:
+   1 app    a single wide feature poster from 832 px (picture beside the words), a full poster below;
+   2 apps   one under the other on a phone, side by side from 736 px, centred;
+   3 apps   one row of three from 1120 px (two and a centred one between 736 and 1120 px);
+   10 apps  rows of three, the last short row centred. Each poster keeps its 4:5 picture,
+            so rows stay even whatever the words. */
+.posters {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--grid-gap);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* The poster is a size container: its name is set as a share of its own width (cqi), so it is as big
+   as the poster allows on every screen. Browsers without container units use the 2.5rem before it. */
+.poster {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: min(100%, 28rem);
+	container-type: inline-size;
+	border-radius: var(--radius);
+	background-color: var(--night, var(--poster-base));
+	background-image: radial-gradient(120% 60% at 50% 100%, color-mix(in oklab, var(--accent) 14%, transparent), transparent 70%);
+	color: var(--poster-ink);
+	box-shadow:
+		0 0 0 1px color-mix(in oklab, var(--accent) 34%, transparent),
+		0 2.5rem 5rem -3rem var(--glow),
+		var(--shadow);
+}
+
+/* Two across never grow past the phone poster's 28rem, so a tablet does not get posters taller than
+   its screen. A single poster keeps its full 28rem until it turns into the wide feature (section below). */
+@media (min-width: 46rem) {
+	.poster {
+		width: min(28rem, (100% - var(--grid-gap)) / 2);
+	}
+
+	.poster:only-child {
+		width: min(100%, 28rem);
+	}
+}
+
+@media (min-width: 70rem) {
+	.poster {
+		width: calc((100% - var(--grid-gap) * 2) / 3);
+	}
+}
+
+.poster-art {
+	position: relative;
+	flex: none;
+	aspect-ratio: 4 / 5;
+	overflow: hidden;
+	border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.poster-art img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	/* The picture melts into the poster's night (an alpha mask: black is opaque, not a colour). */
+	-webkit-mask-image: linear-gradient(180deg, black 72%, transparent);
+	mask-image: linear-gradient(180deg, black 72%, transparent);
+}
+
+.poster-body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: 0 var(--s5) var(--s5);
+}
+
+.poster .app-icon {
+	position: relative;
+	width: 5.5rem;
+	margin-top: -3.25rem;
+	margin-bottom: var(--s4);
+	box-shadow: var(--poster-icon), 0 0 3rem -0.5rem var(--glow);
+}
+
+.poster .kicker {
+	margin-bottom: var(--s3);
+	color: var(--poster-mute);
+}
+
+/* 13% of the poster: "Camp Maze" is 207 of 232 px on a 320 px phone, 236 of 272 at 360, 330 of 400 at 28rem. */
+.poster h3 {
+	color: var(--poster-ink);
+	font-size: 2.5rem;
+	font-size: clamp(2.25rem, 13cqi, 4rem);
+	line-height: 1;
+	letter-spacing: -0.015em;
+}
+
+.stretch {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* The name's link covers the whole poster; the small links below sit above it. */
+.stretch::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	border-radius: var(--radius);
+}
+
+.stretch:focus-visible {
+	outline: none;
+}
+
+.stretch:focus-visible::after {
+	outline: 2px solid var(--focus);
+	outline-offset: 0.25rem;
+}
+
+/* The pitch is the game's italic couplet here as on its own page, a step smaller: 13em holds
+   "Run the night maze. / Bring everyone home." to two lines (247 px at 19 px, in a 272 px poster at 360). */
+.poster-pitch {
+	max-width: 13em;
+	margin-top: var(--s3);
+	color: var(--poster-ink);
+	font: italic 400 var(--t-lead) / 1.35 var(--serif);
+	text-wrap: balance;
+}
+
+.poster .pills {
+	margin-top: auto;
+	padding-top: var(--s5);
+	--pill-ink: var(--poster-ink);
+	--pill-rule: var(--poster-rule);
+}
+
+/* The billing band: the app's status in a solid strip of its colour along the poster's foot. */
+.poster-band {
+	display: flex;
+	align-items: center;
+	min-height: 3.25rem;
+	padding: var(--s3) var(--s5);
+	border-radius: 0 0 var(--radius) var(--radius);
+	background: var(--accent);
+	color: var(--accent-ink);
+	font: 700 var(--t-small) / 1.3 var(--sans);
+}
+
+/* A single app is a feature: its picture on the left, fading to the right into its night,
+   the words beside it, the band under both with its words lined up under theirs.
+   The picture is at least 4:5 (22 x 27.5rem) and fills the height if the words run taller.
+   The name is 15% of the words' column: 50 px at 832 px, 84 px at the widest. */
+@media (min-width: 52rem) {
+	.poster:only-child {
+		--feature-art: 22rem;
+		display: grid;
+		grid-template-columns: var(--feature-art) minmax(0, 1fr);
+		grid-template-rows: minmax(27.5rem, 1fr) auto;
+		width: min(100%, 62rem);
+	}
+
+	.poster:only-child .poster-art {
+		aspect-ratio: auto;
+		border-radius: var(--radius) 0 0 0;
+	}
+
+	.poster:only-child .poster-art img {
+		-webkit-mask-image: linear-gradient(90deg, black 70%, transparent);
+		mask-image: linear-gradient(90deg, black 70%, transparent);
+	}
+
+	.poster:only-child .poster-body {
+		justify-content: center;
+		padding: var(--s7) var(--s7) var(--s7) var(--s6);
+	}
+
+	.poster:only-child .app-icon {
+		margin-top: 0;
+		margin-bottom: var(--s5);
+	}
+
+	/* 27rem is the picture (22rem) and the words' side padding (5rem). Written without var(): a browser
+	   without container units then drops this line at parse time and keeps the name's 2.5rem. */
+	.poster:only-child h3 {
+		font-size: clamp(2.25rem, (100cqi - 27rem) * 0.15, 6rem);
+	}
+
+	/* The words sit centred as one group beside the picture (in a row of posters the links sit at the foot). */
+	.poster:only-child .pills {
+		margin-top: 0;
+	}
+
+	.poster:only-child .poster-band {
+		grid-column: 1 / -1;
+		padding-inline: calc(var(--feature-art) + var(--s6)) var(--s7);
+	}
+}
+
+.contact-line {
+	text-align: center;
+}
+
+.contact-line .lead {
+	margin-top: 0;
+}
+
+.email {
+	color: var(--ink-strong);
+	font: 700 var(--t-h3) / 1.2 var(--serif);
+	overflow-wrap: anywhere;
+}
+
+/* The home page's address is its last word, set large; on a phone it breaks after the @. */
+.contact-line .email {
+	margin-top: var(--s3);
+	font-size: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+}
+
+/* 10 px above and below keep a one-line address at least 44 px tall (47 px at its smallest, 22 px). */
+.email a {
+	display: inline-block;
+	padding-block: 0.625rem;
+	text-decoration-thickness: 0.06em;
+}
+
+/* 7. App page ----------------------------------------------------------------------------- */
+
+/* Pictures of the game: a row to swipe on a phone, all side by side on a computer.
+   The list carries the side padding, so the last picture stops at the margin in every browser. */
+.strip {
+	margin-inline: calc(var(--pad-left) * -1) calc(var(--pad-right) * -1);
+	padding-block: var(--s1) var(--s5);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-padding-inline: var(--pad-left) var(--pad-right);
+	scroll-snap-type: x mandatory;
+	/* Phones show their own fleeting scrollbar; a narrow window with a mouse needs one to scroll at all. */
+	scrollbar-width: thin;
+	scrollbar-color: var(--rule-strong) transparent;
+}
+
+.strip:focus-visible {
+	outline-offset: -2px;
+}
+
+.strip ul {
+	display: grid;
+	grid-auto-columns: min(15rem, 62vw);
+	grid-auto-flow: column;
+	gap: var(--s4);
+	width: max-content;
+	margin: 0;
+	padding: 0 var(--pad-right) 0 var(--pad-left);
+	list-style: none;
+}
+
+.strip li {
+	scroll-snap-align: start;
+}
+
+.strip figure {
+	margin: 0;
+}
+
+.strip img {
+	width: 100%;
+	aspect-ratio: 9 / 16;
+	border-radius: var(--radius-small);
+	box-shadow: 0 0 0 1px var(--rule), var(--shadow);
+}
+
+.strip figcaption {
+	margin-top: var(--s3);
+	color: var(--mute);
+	font: 500 var(--t-small) / 1.4 var(--sans);
+	text-align: center;
+}
+
+@media (min-width: 60rem) {
+	.strip {
+		margin-inline: 0;
+		padding-inline: 0;
+		overflow: visible;
+	}
+
+	.strip ul {
+		grid-auto-columns: minmax(0, 15rem);
+		justify-content: center;
+		gap: var(--s5);
+		width: auto;
+		padding: 0;
+	}
+}
+
+/* The story and the facts: one column on a phone, side by side from 832 px. */
+.about {
+	display: grid;
+	gap: var(--s7);
+}
+
+.story > * + * {
+	margin-top: var(--s4);
+}
+
+.statement {
+	color: var(--ink-strong);
+	font: 700 var(--t-statement) / 1.1 var(--serif);
+	letter-spacing: -0.01em;
+	text-wrap: balance;
+}
+
+.story .statement + p {
+	margin-top: var(--s5);
+}
+
+.story p:not([class]) {
+	font-size: var(--t-lead);
+	line-height: 1.6;
+}
+
+.signoff {
+	color: var(--ink-strong);
+	font: italic 400 var(--t-h3) / 1.35 var(--serif);
+}
+
+.facts {
+	margin: 0;
+	border-top: var(--rule-w) solid var(--rule-strong);
+}
+
+.facts div {
+	display: grid;
+	grid-template-columns: 7rem minmax(0, 1fr);
+	align-items: baseline;
+	gap: var(--s4);
+	padding-block: var(--s3);
+	border-bottom: 1px solid var(--rule);
+}
+
+.facts dt {
+	color: var(--mute);
+	font: 700 var(--t-label) / 1.6 var(--sans);
+	letter-spacing: var(--track);
+	text-transform: uppercase;
+}
+
+.facts dd {
+	margin: 0;
+	color: var(--ink-strong);
+}
+
+@media (min-width: 52rem) {
+	.about {
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+		gap: var(--s8);
+		align-items: start;
+	}
+}
+
+.cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+	gap: var(--s4);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.card {
+	position: relative;
+	display: grid;
+	gap: var(--s1);
+	height: 100%;
+	padding: var(--s5) 3.5rem var(--s5) var(--s5);
+	border: var(--rule-w) solid var(--rule);
+	border-radius: var(--radius-small);
+	background: var(--surface);
+	color: var(--mute);
+	font-size: var(--t-small);
+	text-decoration: none;
+}
+
+.card strong {
+	color: var(--ink-strong);
+	font: 700 var(--t-h3) / 1.15 var(--serif);
+}
+
+/* A chevron drawn with two borders. */
+.card::after {
+	content: "";
+	position: absolute;
+	top: 50%;
+	right: var(--s5);
+	width: 0.625rem;
+	height: 0.625rem;
+	border-top: 3px solid var(--line);
+	border-right: 3px solid var(--line);
+	transform: translateY(-50%) rotate(45deg);
+}
+
+/* 8. Documents: privacy and support ---------------------------------------------------------- */
+
+.doc {
+	padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem) var(--section);
+}
+
+/* "Privacy Policy / for Camp Maze" and "Camp Maze / Support": two lines from 320 px up. */
+.doc h1 {
+	font-size: var(--t-title);
+	line-height: 1.05;
+	letter-spacing: -0.015em;
+	text-align: center;
+}
+
+.doc .meta {
+	margin: var(--s4) 0 var(--s7);
+	color: var(--mute);
+	font: 500 var(--t-small) / 1.5 var(--sans);
+	text-align: center;
+	text-wrap: balance;
+}
+
+.doc h2 {
+	margin: var(--s7) 0 var(--s4);
+	padding-top: var(--s4);
+	border-top: var(--rule-w) solid var(--rule-strong);
+	font-size: var(--t-h2);
+	line-height: 1.15;
+	scroll-margin-top: var(--s5);
+}
+
+/* Arriving from a link (the game opens #report-an-ad), the section's rule lights up in the app's colour.
+   The second selector outranks the rule-less heading after the contents list (#age), so it lights too. */
+.doc h2:target,
+.doc .toc + h2:target {
+	padding-top: calc(var(--s4) - 2px);
+	border-top: 4px solid var(--line);
+}
+
+.doc p + p,
+.doc p + ul,
+.doc ul + p,
+.doc ol + p {
+	margin-top: var(--s4);
+}
+
+.doc ul,
+.doc ol {
+	margin: var(--s4) 0 0;
+	padding-left: 1.25rem;
+}
+
+.doc li + li {
+	margin-top: var(--s2);
+}
+
+.doc li::marker {
+	color: var(--line);
+}
+
+/* Step numbers are text, so they take a text colour, not the accent. */
+.doc ol > li::marker {
+	color: var(--mute);
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+.doc strong {
+	color: var(--ink-strong);
+	font-weight: 600;
+}
+
+/* "At a glance": a table on a computer, a stack of small cards on a phone. */
+.doc table {
+	width: 100%;
+	margin-top: var(--s4);
+	border-collapse: collapse;
+	font-size: var(--t-small);
+	line-height: 1.55;
+}
+
+.doc th,
+.doc td {
+	padding: var(--s4) var(--s4) var(--s4) 0;
+	border-bottom: 1px solid var(--rule);
+	text-align: left;
+	vertical-align: top;
+}
+
+.doc th {
+	padding-block: var(--s2);
+	border-bottom: var(--rule-w) solid var(--rule-strong);
+	color: var(--mute);
+	font: 700 var(--t-label) / 1.4 var(--sans);
+	letter-spacing: var(--track);
+	text-transform: uppercase;
+}
+
+.doc td:first-child {
+	color: var(--ink-strong);
+	font: 700 var(--t-body) / 1.35 var(--serif);
+}
+
+@media (max-width: 40rem) {
+	.stack,
+	.stack tbody,
+	.stack tr,
+	.stack td {
+		display: block;
+	}
+
+	.stack thead {
+		display: none;
+	}
+
+	.stack tbody {
+		display: grid;
+		gap: var(--s3);
+	}
+
+	.stack tr {
+		padding: var(--s4) var(--s5) var(--s5);
+		border: 1px solid var(--rule);
+		border-radius: var(--radius-small);
+		background: var(--surface);
+	}
+
+	.stack td {
+		padding: var(--s2) 0 0;
+		border: 0;
+	}
+
+	.stack td:first-child {
+		padding: 0 0 var(--s1);
+		font-size: var(--t-lead);
+	}
+
+	.stack td + td::before {
+		content: attr(data-l);
+		display: block;
+		color: var(--mute);
+		font: 700 var(--t-label) / 1.8 var(--sans);
+		letter-spacing: var(--track);
+		text-transform: uppercase;
+	}
+}
+
+/* The policy's list of sections, numbered like a programme: two columns on a phone, three from 640 px. */
+.toc {
+	counter-reset: toc;
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0 var(--s4);
+	margin: var(--s7) 0 0;
+	padding: var(--s2) 0;
+	border-block: var(--rule-w) solid var(--rule-strong);
+}
+
+.doc .toc a {
+	counter-increment: toc;
+	display: flex;
+	align-items: baseline;
+	gap: var(--s2);
+	min-height: var(--tap);
+	padding-block: 0.6875rem;
+	color: var(--ink);
+	font: 500 var(--t-small) / 1.3 var(--sans);
+	text-decoration: none;
+}
+
+.doc .toc a::before {
+	content: counter(toc, decimal-leading-zero);
+	flex: none;
+	min-width: 1.5em;
+	color: var(--mute);
+	font: 700 var(--t-small) / 1.3 var(--serif);
+}
+
+.doc .toc + h2 {
+	padding-top: 0;
+	border-top: 0;
+}
+
+@media (min-width: 40rem) {
+	.toc {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+/* Support's contact box, lit and ringed in the app's colour. On a 360 px phone the address is two lines
+   (119 and 210 px of 272), broken after the @. */
+.contact {
+	margin-bottom: var(--s5);
+	padding: var(--s6) var(--s5);
+	border-radius: var(--radius);
+	background: var(--surface);
+	box-shadow:
+		0 0 0 var(--rule-w) color-mix(in oklab, var(--accent) 45%, transparent),
+		0 2rem 4rem -2.5rem var(--glow);
+	text-align: center;
+	text-wrap: balance;
+}
+
+.contact .email {
+	margin-block: var(--s2);
+}
+
+.contact p:last-child {
+	color: var(--mute);
+	font-size: var(--t-small);
+}
+
+/* Common questions, opened one at a time. */
+.doc details {
+	border-bottom: 1px solid var(--rule);
+}
+
+.doc h2 + details {
+	border-top: 1px solid var(--rule);
+}
+
+.doc summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--s4);
+	min-height: 3.5rem;
+	padding-block: var(--s3);
+	color: var(--ink-strong);
+	font: 600 1.1875rem / 1.35 var(--serif);
+	list-style: none;
+	cursor: pointer;
+}
+
+.doc summary::-webkit-details-marker {
+	display: none;
+}
+
+.doc summary::after {
+	content: "";
+	width: 0.5625rem;
+	height: 0.5625rem;
+	flex: none;
+	margin-right: var(--s1);
+	border-right: 2px solid var(--line);
+	border-bottom: 2px solid var(--line);
+	transform: translateY(-25%) rotate(45deg);
+}
+
+.doc details[open] summary::after {
+	transform: translateY(25%) rotate(-135deg);
+}
+
+.doc details[open] {
+	padding-bottom: var(--s5);
+}
+
+.doc summary + * {
+	margin-top: var(--s2);
+}
+
+/* 9. Buttons and footer --------------------------------------------------------------------- */
+
+/* Round buttons in spaced capitals: solid in the page's colour, or ringed. */
+.pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--s2);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	--pill-ink: var(--ink-strong);
+	--pill-rule: var(--rule-strong);
+}
+
+.pills a {
+	position: relative;
+	z-index: 2;
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--tap);
+	padding-inline: var(--s4) calc(var(--s4) - var(--track-nav));
+	border: var(--rule-w) solid var(--pill-rule);
+	border-radius: var(--pill);
+	color: var(--pill-ink);
+	font: 700 var(--t-label) / 1 var(--sans);
+	letter-spacing: var(--track-nav);
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.pills .solid {
+	border-color: var(--accent);
+	background: var(--accent);
+	color: var(--accent-ink);
+}
+
+/* Inside a poster the ground is always night, so the ring is always light. */
+.poster .pills a:focus-visible {
+	outline-color: var(--poster-ink);
+}
+
+.hero .pills {
+	justify-content: center;
+	margin-top: var(--s6);
+}
+
+.site-foot {
+	padding-bottom: max(var(--s7), env(safe-area-inset-bottom));
+	color: var(--mute);
+	font: 500 var(--t-small) / 1.5 var(--sans);
+	text-align: center;
+}
+
+.site-foot .wrap {
+	display: grid;
+	justify-items: center;
+	gap: var(--s2);
+}
+
+.site-foot .wrap::before {
+	content: "";
+	width: 100%;
+	height: var(--rule-w);
+	margin-bottom: var(--s6);
+	background: var(--rule-strong);
+}
+
+.site-foot .mark {
+	width: 2.25rem;
+	margin-bottom: var(--s2);
+	color: var(--ink);
+}
+
+.foot-nav {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0 var(--s2);
+}
+
+.foot-nav a {
+	font: 700 var(--t-label) / 1 var(--sans);
+	letter-spacing: var(--track-nav);
+	text-transform: uppercase;
+}
+
+.foot-nav a,
+.site-foot p a {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--tap);
+	padding-inline: var(--s2);
+	color: var(--ink);
+	text-decoration: none;
+}
+
+/* 10. Hover and motion: only where a pointer can hover, and only when motion is welcome. ----- */
+
+@media (hover: hover) {
+	.site-nav a:hover,
+	.foot-nav a:hover,
+	.site-foot p a:hover,
+	.doc .toc a:hover {
+		color: var(--ink-strong);
+		text-decoration: underline;
+		text-decoration-color: var(--line);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 0.35em;
+	}
+
+	.app-nav a:not([aria-current]):hover {
+		color: var(--ink-strong);
+	}
+
+	.doc a:hover,
+	.email a:hover {
+		text-decoration-thickness: 0.14em;
+	}
+
+	.poster:has(.stretch):hover {
+		box-shadow:
+			0 0 0 1px color-mix(in oklab, var(--accent) 55%, transparent),
+			0 2.5rem 6rem -2.5rem var(--glow),
+			var(--shadow);
+	}
+
+	.pills a:hover {
+		border-color: var(--accent);
+	}
+
+	.card:hover {
+		border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+
+	.poster,
+	.card {
+		transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.2s;
+	}
+
+	.pills a {
+		transition: border-color 0.2s;
+	}
+
+	.doc summary::after {
+		transition: transform 0.25s var(--ease);
+	}
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+	.poster:has(.stretch):hover {
+		transform: translateY(-0.25rem);
+	}
+}
+
+/* 11. Print: the policy and help pages print as plain black on white. ----------------------- */
+
+@media print {
+	:root,
+	.app {
+		--ground: #fff;
+		--surface: #fff;
+		--ink: #000;
+		--ink-strong: #000;
+		--mute: #444;
+		--rule: #bbb;
+		--rule-strong: #888;
+		--line: #000;
+	}
+
+	body {
+		background: none;
+	}
+
+	.skip,
+	.app-nav,
+	.site-nav,
+	.toc,
+	.site-foot .mark {
+		display: none;
+	}
+
+	.contact {
+		box-shadow: none;
+		border: 1px solid var(--rule-strong);
+	}
+}
