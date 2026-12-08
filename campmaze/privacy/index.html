@@ -20,6 +20,7 @@ main{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 64
 h1{font-size:clamp(32px,5vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}
 h2{font-size:21px;line-height:1.25;margin:40px 0 8px}
 p,li{max-width:68ch}
+li+li{margin-top:6px}
 .meta{color:var(--mute);margin:0 0 24px}
 a{color:var(--link)}
 .scroll{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 0;border-block:1px solid var(--rule);margin:24px 0;font-size:14px}
@@ -34,58 +35,71 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);color:v
 <body>
 <main>
 <h1>Privacy Policy for Camp Maze</h1>
-<p class="meta">Tuxedo Software LLC · Effective November 28, 2026</p>
+<p class="meta">Tuxedo Software LLC · Effective December 8, 2026</p>
 
-<p>This policy explains what information the Camp Maze game for iOS ("the App") collects, why, and the choices you have. The App is published by Tuxedo Software LLC ("we", "us"). Camp Maze does not ask you to create an account, and we never ask for your name, email address, or phone number inside the App.</p>
+<p>This policy explains what information the Camp Maze game for iPhone ("the game") collects, why, and the choices you have. The game is published by Tuxedo Software LLC ("we", "us"). Camp Maze has no accounts, and it never asks for your name, email address, or phone number.</p>
 
 <h2 id="glance">At a glance</h2>
 <table class="stack">
 <thead><tr><th>Who</th><th>What</th><th>Why</th></tr></thead>
 <tbody>
-<tr><td data-l="Who">Aptabase (analytics)</td><td data-l="What">Gameplay events, app version, iOS version, device model, language, and approximate country/region. No device or advertising identifiers.</td><td data-l="Why">To understand how the game is played and fix problems.</td></tr>
-<tr><td data-l="Who">Google AdMob (ads)</td><td data-l="What">Device and network information, IP address, ad interactions, and — only if you allow tracking — your device's advertising identifier (IDFA).</td><td data-l="Why">To show ads, measure them, and prevent fraud. Ads pay for the free version.</td></tr>
+<tr><td data-l="Who">The game, on your iPhone</td><td data-l="What">Your progress and settings, and an age band (under 13, 13 to 17, or 18 and over) from the birth year you pick once. The birth year itself is not kept.</td><td data-l="Why">To save your game and to choose how ads are requested.</td></tr>
+<tr><td data-l="Who">Aptabase (analytics)</td><td data-l="What">Gameplay and performance events, the game version, iOS version, language, your age band, and approximate country or region. No device or advertising identifiers.</td><td data-l="Why">To understand how the game is played and fix problems. You can turn this off.</td></tr>
+<tr><td data-l="Who">Google AdMob (ads)</td><td data-l="What">Device and network information, IP address, ad interactions, and, only for players 18 and over who allow tracking, the device's advertising identifier (IDFA).</td><td data-l="Why">To show ads, measure them, and prevent fraud. Ads pay for the free game.</td></tr>
 <tr><td data-l="Who">Apple (purchases)</td><td data-l="What">Your "Remove ads" purchase, handled entirely by Apple.</td><td data-l="Why">To process the purchase and restore it on your devices.</td></tr>
 </tbody>
 </table>
 
 <nav class="scroll" aria-label="Sections">
-<a href="#analytics">Analytics</a><a href="#ads">Advertising</a><a href="#choices">Your choices</a><a href="#purchases">Purchases</a><a href="#children">Children</a><a href="#rights">Your rights</a><a href="#retention">Retention &amp; security</a><a href="#changes">Changes</a><a href="#contact">Contact</a>
+<a href="#age">Your age</a><a href="#analytics">Analytics</a><a href="#ads">Advertising</a><a href="#choices">Your choices</a><a href="#purchases">Purchases</a><a href="#children">Children</a><a href="#rights">Your rights</a><a href="#retention">Retention &amp; security</a><a href="#changes">Changes</a><a href="#contact">Contact</a>
 </nav>
 
+<h2 id="age">Your age</h2>
+<p>The first time you open Camp Maze, it asks for your birth year. The game keeps only an age band on your iPhone, never the year, and uses it to decide how ads are requested. Everyone plays the same game.</p>
+<ul>
+<li><strong>Under 13:</strong> ads are requested as directed at children, limited to content rated G, and never personalised. You are never asked about tracking.</li>
+<li><strong>13 to 17:</strong> ads are not personalised and are limited to content rated T (teen). You are never asked about tracking.</li>
+<li><strong>18 and over:</strong> ads are limited to content rated T. You may be asked whether the game may track you, and in the EEA, the UK, and Switzerland Google asks for your consent first.</li>
+</ul>
+
 <h2 id="analytics">Analytics</h2>
-<p>We use <a href="https://aptabase.com/legal/privacy">Aptabase</a>, a privacy-focused analytics service, to see how the game is used (for example, when a level is started or finished). Aptabase receives the event name and any game details we attach to it, the App version, iOS version, device model, and language setting. Aptabase uses your IP address only briefly to work out your approximate country and region; the IP address itself is not stored. Aptabase does not collect device identifiers or advertising identifiers and does not track you across other apps or across days. This information is not linked to your identity.</p>
+<p>We use <a href="https://aptabase.com/legal/privacy">Aptabase</a>, a privacy-focused analytics service, to count how the game is played: for example, when a run starts or ends, how a fight went, how often players come back, when a purchase screen is opened, and when the game runs slowly or hits an error. Each event carries only rough values (such as bands of play time), the game version, iOS version, language, and your age band, plus a random code that is new each time you open the game and is never saved with your progress.</p>
+<p>Aptabase uses your IP address briefly to work out your approximate country and region; it does not store the address. No device identifiers or advertising identifiers are collected, and nothing is linked to your identity. Events wait in a small file in the game's own storage on your iPhone, for up to 7 days, until they are sent. Aptabase stores the data in the United States.</p>
+<p><strong>To turn analytics off,</strong> open About in the game's main menu and switch off "Anonymous stats". The game then records and sends nothing more, and deletes any events still waiting on your iPhone.</p>
 
 <h2 id="ads">Advertising</h2>
-<p>The free version of Camp Maze shows ads served by Google AdMob. To deliver and measure ads and to prevent fraud, Google may collect information such as your IP address, device type, operating system, approximate location, and how you interact with ads. If you allow the App to track you (see below), Google may also use your device's advertising identifier (IDFA) to show ads that are more relevant to you and to measure ad performance across apps.</p>
-<p>Google's use of this information is governed by Google's own policies. You can learn more at <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p>The free game shows full-screen ads from Google AdMob between runs. To deliver and measure ads and to prevent fraud, Google may collect information such as your IP address, device type, operating system, approximate location, and how you interact with ads. Ads are limited to content rated T for everyone, and to content rated G for players under 13. If you are 18 or over and allow tracking, Google may also use your device's advertising identifier (IDFA) to show ads that are more relevant to you and to measure them across apps.</p>
+<p>Google's use of this information is governed by Google's own policies. You can learn more at <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a> and in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
 <h2 id="choices">Your choices</h2>
 <ul>
-<li><strong>App Tracking Transparency.</strong> iOS asks whether Camp Maze may track you. If you choose "Ask App Not to Track", the App and Google will not access your advertising identifier, and any ads you see will be less personalised. You can change this at any time in iOS Settings → Privacy &amp; Security → Tracking.</li>
-<li><strong>Users in the EEA, UK, and Switzerland.</strong> Before ads load, the App shows a consent message from Google where you can accept, decline, or choose specific purposes. You can review or change your choice later from the privacy settings option in the game's settings menu.</li>
-<li><strong>Remove ads.</strong> Buying "Remove ads" stops ads from being shown, so the App no longer loads AdMob ads for you.</li>
+<li><strong>Anonymous stats.</strong> Switch analytics off or on at any time from About in the game's main menu.</li>
+<li><strong>Tracking (players 18 and over).</strong> The game may show a short message from Google and then the iOS prompt asking whether Camp Maze may track you. If you choose "Ask App Not to Track", neither the game nor Google can access your advertising identifier, and the ads you see are less personalised. You can change this at any time in iOS Settings → Privacy &amp; Security → Tracking.</li>
+<li><strong>The EEA, the UK, and Switzerland.</strong> Before ads load, Google's consent message lets you consent, not consent, or choose specific purposes. You can review or change your choice later from About → Privacy choices.</li>
+<li><strong>US state privacy laws.</strong> Where a state law gives you the right to opt out of the sale or sharing of personal information for advertising, use About → Privacy choices. The option appears where it applies.</li>
+<li><strong>Remove ads.</strong> Buying "Remove ads" stops ads from being shown, so the game no longer loads AdMob ads for you.</li>
 </ul>
 
 <h2 id="purchases">Purchases</h2>
 <p>The "Remove ads" in-app purchase is processed by Apple through the App Store. We do not receive or store your payment details, name, or Apple Account information. Apple's handling of your data is described in <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.</p>
 
 <h2 id="children">Children</h2>
-<p>Camp Maze is not directed at children under 13, and we do not knowingly collect personal information from children under 13. Ads in the App are limited to content suitable for teens. If you believe a child under 13 has provided personal information through the App, contact us and we will help remove it.</p>
+<p>Camp Maze is made for teens and adults, and younger players can play the same game. When the birth year shows a player is under 13, ads are requested as directed at children (rated G, never personalised), the player is never asked about tracking, and the game asks for no personal information. Our analytics are anonymous counts used only to run and improve the game, and they can be switched off in About. If you believe a child has provided personal information through the game, contact us and we will help remove it.</p>
 
 <h2 id="rights">Your rights</h2>
-<p>Depending on where you live (for example, under the EU/UK GDPR or US state privacy laws such as California's), you may have rights to access, correct, delete, or object to the use of your personal information, and to opt out of personalised advertising. Because Camp Maze has no accounts and our analytics are not tied to you, we usually hold no information that identifies you personally. For data collected by Google for advertising, you can use the choices above or contact Google directly. We do not sell personal information for money. Allowing tracking for personalised ads may count as "sharing" under some US state laws; you can opt out at any time by turning tracking off as described above.</p>
-<p>To make a request or ask a question, email us at the address below. If you are in the EEA or UK, you also have the right to complain to your local data protection authority.</p>
+<p>Depending on where you live (for example, under the EU or UK GDPR, or US state privacy laws such as California's), you may have rights to access, correct, delete, or object to the use of your personal information, and to opt out of personalised advertising. Because Camp Maze has no accounts and our analytics are not tied to you, we usually hold no information that identifies you personally. For data Google collects for advertising, use the choices above or contact Google directly. We do not sell personal information for money. Allowing tracking for personalised ads may count as "sharing" under some US state laws; you can opt out at any time by turning tracking off or from About → Privacy choices.</p>
+<p>To make a request or ask a question, email us at the address below. If you are in the EEA or the UK, you also have the right to complain to your local data protection authority.</p>
 
 <h2 id="retention">Retention &amp; security</h2>
-<p>Analytics data is kept in aggregated, non-identifying form for as long as it is useful for improving the game, in line with Aptabase's retention terms. Advertising data is retained by Google under its own policies. We rely on reputable providers that use industry-standard safeguards, but no method of transmission or storage is completely secure.</p>
+<p>Analytics events wait on your iPhone for up to 7 days until they are sent; Aptabase keeps analytics data in the United States under its own retention terms. Your progress, settings, and age band stay on your iPhone until you delete the game. Advertising data is retained by Google under its own policies. We rely on reputable providers that use industry-standard safeguards, but no method of transmission or storage is completely secure.</p>
 
 <h2 id="changes">Changes to this policy</h2>
-<p>We may update this policy as the App changes. We will change the effective date above when we do, and significant changes will be noted in the App's update notes.</p>
+<p>We may update this policy as the game changes. We will change the effective date above when we do, and significant changes will be noted in the game's update notes.</p>
 
 <h2 id="contact">Contact</h2>
 <p>Tuxedo Software LLC<br>Email: <a href="mailto:daniel.gil@tuxedosoftware.com">daniel.gil@tuxedosoftware.com</a></p>
 
-<footer>© 2026 <a href="/">Tuxedo Software LLC</a> · <a href="/campmaze/">Camp Maze</a></footer>
+<footer>© 2026 <a href="/">Tuxedo Software LLC</a> · <a href="/campmaze/">Camp Maze</a> · <a href="/campmaze/support/">Support</a></footer>
 </main>
 </body>
 </html>
