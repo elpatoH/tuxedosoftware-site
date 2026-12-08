@@ -19,6 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-u
 main{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 64px}
 h1{font-size:clamp(32px,5vw,44px);line-height:1.05;margin:0 0 8px}
 h2{font-size:21px;margin:40px 0 8px}
+p,li{max-width:68ch}
 .meta{color:var(--mute);margin:0 0 24px}
 a{color:var(--link)}
 .contact{background:var(--panel);border-radius:12px;padding:24px;margin:24px 0}
@@ -27,33 +28,36 @@ a{color:var(--link)}
 details{border-bottom:1px solid var(--rule);padding:14px 0}
 summary{cursor:pointer;font-weight:600;min-height:28px}
 summary:focus-visible{outline:2px solid var(--link);outline-offset:4px}
-details p,details ol{margin:10px 0 0;max-width:68ch}
+details p,details ol,details ul{margin:10px 0 0;max-width:68ch}
 footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
 </style>
 </head>
 <body>
 <main>
 <h1>Camp Maze Support</h1>
-<p class="meta">Help for the Camp Maze game for iPhone, by Tuxedo Software LLC</p>
+<p class="meta">Help for Camp Maze for iPhone, by Tuxedo Software LLC</p>
 
 <div class="contact">
-<p>Questions, bugs or purchase problems? Email us:</p>
+<p>Questions, bugs, or purchase problems? Email us:</p>
 <p class="email"><a href="mailto:support@tuxedosoftware.com">support@tuxedosoftware.com</a></p>
 <p>We usually reply within 2 business days. Please include your iPhone model and iOS version.</p>
 </div>
+
+<h2 id="report-an-ad">Report an ad</h2>
+<p>Saw an ad in Camp Maze that seems inappropriate, misleading, or broken? Email us at the address above. Please say what the ad showed or advertised (a screenshot helps) and roughly when you saw it. We read every report and can block advertisers or kinds of ads in our ad settings. You can also tap the small ⓘ icon on the ad itself to report it to Google.</p>
 
 <h2>Common questions</h2>
 
 <details>
 <summary>How do I remove ads?</summary>
-<p>Open the game's settings and tap "Remove ads". It's a one-time purchase through the App Store, and ads stay off for good on your Apple Account.</p>
+<p>In the game's main menu, tap "Remove ads". It's a one-time purchase through the App Store, and ads stay off for good on your Apple Account.</p>
 </details>
 
 <details>
 <summary>I bought "Remove ads" but I still see ads</summary>
 <ol>
 <li>Make sure you're signed in to the same Apple Account you used to buy it.</li>
-<li>Open the game's settings and tap "Restore purchases".</li>
+<li>In the game's main menu, tap "Restore purchases".</li>
 <li>Close the game fully and reopen it.</li>
 </ol>
 <p>Still seeing ads? Email us with the date of purchase. We never see your payment details. Refunds are handled by Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
@@ -61,12 +65,17 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);color:v
 
 <details>
 <summary>I got a new iPhone. How do I get my purchase back?</summary>
-<p>Install Camp Maze, sign in with the same Apple Account, and tap "Restore purchases" in the game's settings.</p>
+<p>Install Camp Maze, sign in with the same Apple Account, and tap "Restore purchases" in the game's main menu.</p>
 </details>
 
 <details>
 <summary>How do I change my privacy or ad choices?</summary>
-<p>To change whether Camp Maze can track you, go to iOS Settings → Privacy &amp; Security → Tracking. If you're in the EEA, UK or Switzerland, you can also change your ad consent from the privacy settings option in the game's settings menu. Details are in our <a href="/campmaze/privacy/">Privacy Policy</a>.</p>
+<ul>
+<li><strong>Anonymous stats:</strong> in the main menu, open About and switch "Anonymous stats" off or on.</li>
+<li><strong>Tracking</strong> (players 18 and over): iOS Settings → Privacy &amp; Security → Tracking.</li>
+<li><strong>Ad consent</strong> in the EEA, the UK, and Switzerland, and <strong>US state privacy choices:</strong> in the main menu, open About → Privacy choices. It appears where it applies.</li>
+</ul>
+<p>Details are in our <a href="/campmaze/privacy/">Privacy Policy</a>.</p>
 </details>
 
 <details>
