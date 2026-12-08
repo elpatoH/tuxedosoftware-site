@@ -765,19 +765,23 @@ a {
 	}
 }
 
-/* The house rule: one bold line on a solid plate in the studio's colour (ivory at night, ink on paper),
-   as wide as the single poster's feature (62rem) and as tall as its words need. */
-.plate {
-	max-width: 62rem;
+/* The house rule: its own section under a label like Games and Contact, one bold line set smaller than
+   the headline (36 -> 72 px, at most 9 em wide), and a quiet line under it. */
+.promise {
+	text-align: center;
+}
+
+.promise-line {
+	max-width: 9em;
 	margin-inline: auto;
-	padding: var(--s8) var(--s6);
-	border-radius: var(--radius);
-	background: var(--accent);
-	color: var(--accent-ink);
+	color: var(--ink-strong);
 	font: 700 var(--t-title) / 1 var(--serif);
 	letter-spacing: -0.015em;
-	text-align: center;
 	text-wrap: balance;
+}
+
+.promise .lead {
+	margin-top: var(--s5);
 }
 
 .contact-line {
