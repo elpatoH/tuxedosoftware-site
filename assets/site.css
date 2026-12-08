@@ -765,6 +765,21 @@ a {
 	}
 }
 
+/* The house rule: one bold line on a solid plate in the studio's colour (ivory at night, ink on paper),
+   as wide as the single poster's feature (62rem) and as tall as its words need. */
+.plate {
+	max-width: 62rem;
+	margin-inline: auto;
+	padding: var(--s8) var(--s6);
+	border-radius: var(--radius);
+	background: var(--accent);
+	color: var(--accent-ink);
+	font: 700 var(--t-title) / 1 var(--serif);
+	letter-spacing: -0.015em;
+	text-align: center;
+	text-wrap: balance;
+}
+
 .contact-line {
 	text-align: center;
 }
