@@ -2,44 +2,44 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Camp Maze Support</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-/* VOICE: friendly, plain, helpful
-   IDEA: a printed help card
-   PICTURE: the contact block, large, up top
-   COLOUR and TYPE: black on white, Inter
-   LAYOUT: single 720px column, FAQ as details */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#161616,#ececec);--mute:light-dark(#5b5b5b,#a8a8a8);--rule:light-dark(#e3e3e3,#2c2c2c);--panel:light-dark(#f4f4f4,#1d1d1d);--link:light-dark(#0b57d0,#8ab4f8)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip}
-main{max-width:720px;margin:0 auto;padding:clamp(28px,5vw,64px) max(5vw,16px) 64px}
-h1{font-size:clamp(32px,5vw,44px);line-height:1.05;margin:0 0 8px}
-h2{font-size:21px;margin:40px 0 8px}
-p,li{max-width:68ch}
-.meta{color:var(--mute);margin:0 0 24px}
-a{color:var(--link)}
-.contact{background:var(--panel);border-radius:12px;padding:24px;margin:24px 0}
-.contact p{margin:4px 0}
-.email{font-size:clamp(17px,3vw,21px);font-weight:600;overflow-wrap:anywhere}
-details{border-bottom:1px solid var(--rule);padding:14px 0}
-summary{cursor:pointer;font-weight:600;min-height:28px}
-summary:focus-visible{outline:2px solid var(--link);outline-offset:4px}
-details p,details ol,details ul{margin:10px 0 0;max-width:68ch}
-footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
-</style>
+<meta name="description" content="Help for Camp Maze for iPhone: contact, reporting an ad, removing ads, restoring purchases, and privacy choices.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#0b0c16" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4efe5" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://tuxedosoftware.com/campmaze/support/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tuxedo Software">
+<meta property="og:title" content="Camp Maze Support">
+<meta property="og:description" content="Help for Camp Maze for iPhone: contact, reporting an ad, removing ads, restoring purchases, and privacy choices.">
+<meta property="og:url" content="https://tuxedosoftware.com/campmaze/support/">
+<meta property="og:image" content="https://tuxedosoftware.com/campmaze/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
 </head>
-<body>
-<main>
+<body class="app" style="--accent:#f2a641;--accent-ink:#1b1530;--night:#1c1730">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head wrap">
+<a class="brand" href="../../"><svg class="mark" viewBox="0 0 48 28" aria-hidden="true" focusable="false"><path d="M18.5 10.4C14 7.2 8.6 3 4.2 2.5C2.4 2.3 1.5 3.4 1.8 5.2C3.7 10.5 3.7 17.5 1.8 22.8C1.5 24.6 2.4 25.7 4.2 25.5C8.6 25 14 20.8 18.5 17.6ZM29.5 10.4C34 7.2 39.4 3 43.8 2.5C45.6 2.3 46.5 3.4 46.2 5.2C44.3 10.5 44.3 17.5 46.2 22.8C46.5 24.6 45.6 25.7 43.8 25.5C39.4 25 34 20.8 29.5 17.6ZM22.7 8.4h2.6a2.2 2.2 0 0 1 2.2 2.2v6.8a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-6.8a2.2 2.2 0 0 1 2.2 -2.2Z"/></svg><span class="wordmark"><span>Tuxedo</span> <span>Software</span></span></a>
+<nav class="app-nav" aria-label="Camp Maze">
+<a href="../">Camp Maze</a>
+<a href="../support/" aria-current="page">Support</a>
+<a href="../privacy/">Privacy</a>
+</nav>
+</header>
+
+<main id="main" class="doc wrap wrap--narrow">
 <h1>Camp Maze Support</h1>
 <p class="meta">Help for Camp Maze for iPhone, by Tuxedo Software LLC</p>
 
 <div class="contact">
 <p>Questions, bugs, or purchase problems? Email us:</p>
-<p class="email"><a href="mailto:daniel.gil@tuxedosoftware.com">daniel.gil@tuxedosoftware.com</a></p>
+<p class="email"><a href="mailto:daniel.gil@tuxedosoftware.com">daniel.gil@<wbr>tuxedosoftware.com</a></p>
 <p>We usually reply within 2 business days. Please include your iPhone model and iOS version.</p>
 </div>
 
@@ -75,7 +75,7 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);color:v
 <li><strong>Tracking</strong> (players 18 and over): iOS Settings → Privacy &amp; Security → Tracking.</li>
 <li><strong>Ad consent</strong> in the EEA, the UK, and Switzerland, and <strong>US state privacy choices:</strong> in the main menu, open About → Privacy choices. It appears where it applies.</li>
 </ul>
-<p>Details are in our <a href="/campmaze/privacy/">Privacy Policy</a>.</p>
+<p>Details are in our <a href="../privacy/">Privacy Policy</a>.</p>
 </details>
 
 <details>
@@ -84,9 +84,20 @@ footer{margin-top:48px;padding-top:16px;border-top:1px solid var(--rule);color:v
 </details>
 
 <h2>Privacy</h2>
-<p>Read how Camp Maze handles your data in our <a href="/campmaze/privacy/">Privacy Policy</a>.</p>
-
-<footer>© 2026 <a href="/">Tuxedo Software LLC</a> · <a href="/campmaze/">Camp Maze</a></footer>
+<p>Read how Camp Maze handles your data in our <a href="../privacy/">Privacy Policy</a>.</p>
 </main>
+
+<footer class="site-foot">
+<div class="wrap">
+<svg class="mark" viewBox="0 0 48 28" aria-hidden="true" focusable="false"><path d="M18.5 10.4C14 7.2 8.6 3 4.2 2.5C2.4 2.3 1.5 3.4 1.8 5.2C3.7 10.5 3.7 17.5 1.8 22.8C1.5 24.6 2.4 25.7 4.2 25.5C8.6 25 14 20.8 18.5 17.6ZM29.5 10.4C34 7.2 39.4 3 43.8 2.5C45.6 2.3 46.5 3.4 46.2 5.2C44.3 10.5 44.3 17.5 46.2 22.8C46.5 24.6 45.6 25.7 43.8 25.5C39.4 25 34 20.8 29.5 17.6ZM22.7 8.4h2.6a2.2 2.2 0 0 1 2.2 2.2v6.8a2.2 2.2 0 0 1 -2.2 2.2h-2.6a2.2 2.2 0 0 1 -2.2 -2.2v-6.8a2.2 2.2 0 0 1 2.2 -2.2Z"/></svg>
+<nav class="foot-nav" aria-label="Camp Maze, footer">
+<a href="../">Camp Maze</a>
+<a href="../support/">Support</a>
+<a href="../privacy/">Privacy Policy</a>
+</nav>
+<p>© 2026 <a href="../../">Tuxedo Software LLC</a></p>
+<p><a href="mailto:daniel.gil@tuxedosoftware.com">daniel.gil@tuxedosoftware.com</a></p>
+</div>
+</footer>
 </body>
 </html>
